@@ -1,0 +1,23 @@
+# render.yaml — Free Deployment on Render.com
+# ============================================================
+# Steps:
+#   1. Push this project to GitHub
+#   2. Go to render.com → New → Web Service
+#   3. Connect your GitHub repo
+#   4. Render auto-detects this file and configures everything
+# ============================================================
+
+services:
+  - type: web
+    name: ar-ai-agent
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT --workers 2"
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/static
+      sizeGB: 1

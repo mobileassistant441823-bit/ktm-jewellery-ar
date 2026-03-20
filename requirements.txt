@@ -1,0 +1,11 @@
+flask==3.0.3
+werkzeug==3.0.3
+opencv-python==4.10.0.84
+numpy==1.26.4
+Pillow==10.4.0
+qrcode[pil]==7.4.2
+gunicorn==22.0.0
+
+# HTTPS support (camera requires HTTPS on mobile!)
+cryptography==42.0.8
+pyOpenSSL==24.1.0
